@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getTranslations } from "next-intl/server";
@@ -56,4 +57,9 @@ export default async function VisionPage() {
       <Footer />
     </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "vision", "/about/vision");
 }

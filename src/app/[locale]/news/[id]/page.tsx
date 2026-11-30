@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { pageMetadata, snippet } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
@@ -57,4 +58,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
       <Footer />
     </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  const { data: n } = await supabase.from("news").select("title, body").eq("id", id).maybeSingle();
+  if (!n) return {};
+  return pageMetadata(locale, "news", `/news/${id}`, { title: n.title, description: snippet(n.body) });
 }

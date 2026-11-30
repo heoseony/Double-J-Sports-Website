@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import { getTranslations } from "next-intl/server";
 
@@ -13,4 +14,11 @@ export default async function Page() {
       </main>
     </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const c = await getTranslations({ locale, namespace: "ComingSoon" });
+  // 준비중 페이지는 검색 결과에 나오지 않게 합니다 (내용이 채워지면 이 부분을 일반 제목·설명으로 바꾸세요)
+  return pageMetadata(locale, null, "/locations/dusseldorf", { title: c("pages.locationsDusseldorf.title"), noindex: true });
 }

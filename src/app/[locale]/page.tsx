@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import IntroHero from "@/components/IntroHero";
 import Footer from "@/components/Footer";
 
@@ -12,4 +13,9 @@ export default function Home() {
       </div>
     </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "home", "/");
 }

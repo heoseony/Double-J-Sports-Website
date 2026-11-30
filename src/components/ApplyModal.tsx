@@ -77,6 +77,7 @@ export default function ApplyModal({
           <div className="py-8 text-center">
             <p className="text-lg font-bold text-brand-navy">{t("successTitle")}</p>
             <p className="mt-2 text-sm text-gray-600">{t("successBody")}</p>
+            <p className="mt-3 text-xs text-gray-500">{t("successHours")}</p>
             <button
               onClick={handleClose}
               className="mt-6 rounded-md bg-brand-navy px-6 py-3 text-sm font-bold text-white hover:opacity-90"
@@ -86,6 +87,7 @@ export default function ApplyModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
+            <p className="text-xs leading-relaxed text-gray-500">{t("hoursNote")}</p>
             <input
               type="text"
               placeholder={t("namePlaceholder")}

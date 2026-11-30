@@ -1,3 +1,4 @@
+import { pageMetadata, snippet } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Image from "next/image";
@@ -78,4 +79,12 @@ export default async function GalleryDetailPage({
   <Footer />
 </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  const r = await getPost(id);
+  const p = r?.post;
+  if (!p) return {};
+  return pageMetadata(locale, "gallery", `/gallery/${id}`, { title: p.title || undefined, description: snippet(p.caption) });
 }

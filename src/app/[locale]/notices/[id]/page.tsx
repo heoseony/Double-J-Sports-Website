@@ -1,3 +1,4 @@
+import { pageMetadata, snippet } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
@@ -46,4 +47,11 @@ export default async function NoticeDetailPage({
   <Footer />
 </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
+  const n = await getNotice(id);
+  if (!n) return {};
+  return pageMetadata(locale, "notices", `/notices/${id}`, { title: n.title, description: snippet(n.content) });
 }

@@ -1969,3 +1969,7 @@ html.dj-embed .bg-white { background-color: rgba(10, 22, 46, .55); backdrop-filt
     mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 9%, #000 24%, #000 76%, rgba(0,0,0,.35) 91%, transparent 100%);
   }
 }
+
+/* 404 페이지: 메뉴 없이 빈 화면 + 안내 문구 (패널 안에서는 배경이 비치게 투명) */
+.dj-nf { background: #07101f; }
+html.dj-embed .dj-nf { background: transparent; }

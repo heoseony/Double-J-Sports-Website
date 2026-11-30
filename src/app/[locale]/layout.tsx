@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
+import { SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,10 +18,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Double J Sports Academy",
-  description: "더블제이스포츠 아카데미 - 프랑크푸르트/뒤셀도르프 축구 아카데미",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const loc = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const t = await getTranslations({ locale: loc, namespace: "Seo" });
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t("siteName"), template: `%s | ${t("siteName")}` },
+    description: t("home.description"),
+    openGraph: { siteName: t("siteName"), type: "website", images: [{ ...OG_IMAGE, alt: t("siteName") }] },
+    twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
