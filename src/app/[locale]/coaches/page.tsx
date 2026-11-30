@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProtectedPhoto from "@/components/ProtectedPhoto";
@@ -102,4 +103,9 @@ export default async function CoachesPage() {
   <Footer />
 </div>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, "coaches", "/coaches");
 }

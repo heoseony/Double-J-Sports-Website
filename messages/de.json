@@ -371,5 +371,52 @@
       "national": "Nationalmannschaft",
       "etc": "Sonstiges"
     }
+  },
+  "Seo": {
+    "siteName": "Double J Sports Academy",
+    "home": {
+      "title": "Double J Sports Academy | Fußballakademie für Jugend- und Profispieler in Deutschland",
+      "description": "In Frankfurt und Düsseldorf fördern ehemalige Profispieler als Leiter und aktive europäische Trainer Jugend- und Profispieler und bieten Hobby-Fußballkurse für Kinder und Erwachsene an. Jetzt Probetraining anfragen."
+    },
+    "greeting": {
+      "title": "Begrüßung",
+      "description": "Die Begrüßung der Double J Sports Academy: Fußballtraining für jedes Ziel und Niveau, vom Kind, das zum ersten Mal einen Ball berührt, bis zum Spieler auf dem Weg in den Profibereich."
+    },
+    "vision": {
+      "title": "Vision und Philosophie",
+      "description": "Die Vision der Double J Sports Academy, über den Fußball hinaus zu wachsen, und ihre vier Grundsätze: systematisches Training, Spielerfahrung, individuelle Entwicklung und Profierfahrung."
+    },
+    "programs": {
+      "title": "Programme",
+      "description": "Profi, Akademie (Kids und Elite) sowie Hobbykurse für Frauen und Männer: Fußballprogramme passend zur jeweiligen Entwicklungsstufe."
+    },
+    "coaches": {
+      "title": "Trainer",
+      "description": "Die Leiter und Trainer der Double J Sports Academy mit ihrer Ausbildung und ihrem sportlichen Werdegang."
+    },
+    "locations": {
+      "title": "Standorte",
+      "description": "Hier trainiert die Double J Sports Academy: unsere Standorte in Frankfurt und Düsseldorf."
+    },
+    "news": {
+      "title": "News",
+      "description": "Neuigkeiten über Spieler der Double J Sports Academy, etwa Wechsel und Nationalmannschaftsnominierungen."
+    },
+    "notices": {
+      "title": "Mitteilungen",
+      "description": "Mitteilungen der Double J Sports Academy."
+    },
+    "gallery": {
+      "title": "Galerie",
+      "description": "Fotos und Videos aus den Kursen für Kids, Elite, Frauen und Männer sowie von Veranstaltungen."
+    }
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Die Seite wurde verschoben oder existiert nicht. Bitte wählen Sie unten, wohin es gehen soll.",
+    "home": "Startseite",
+    "programs": "Programme",
+    "coaches": "Trainer",
+    "locations": "Standorte"
   }
 }

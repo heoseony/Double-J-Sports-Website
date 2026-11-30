@@ -371,5 +371,52 @@
       "national": "National Team Call-ups",
       "etc": "Other"
     }
+  },
+  "Seo": {
+    "siteName": "Double J Sports Academy",
+    "home": {
+      "title": "Double J Sports Academy | Football Academy for Youth and Pro Players in Germany",
+      "description": "In Frankfurt and Düsseldorf, Germany, former pro-player directors and active European coaches develop youth and pro players and run recreational football classes for kids and adults. Apply for a trial class."
+    },
+    "greeting": {
+      "title": "Welcome",
+      "description": "A message from Double J Sports Academy: football training for every goal and level, from children touching a ball for the first time to players preparing for the pro stage."
+    },
+    "vision": {
+      "title": "Vision and Philosophy",
+      "description": "Double J Sports Academy's vision of growth beyond football, and its four principles: systematic training, match experience, individual growth management and pro experience."
+    },
+    "programs": {
+      "title": "Programs",
+      "description": "Pro, Academy (Kids and Elite), and adult recreational classes for women and men: football programs matched to each stage of growth."
+    },
+    "coaches": {
+      "title": "Coaches",
+      "description": "Meet the directors and coaching staff of Double J Sports Academy, with their education and career backgrounds."
+    },
+    "locations": {
+      "title": "Locations",
+      "description": "Where Double J Sports Academy trains: our Frankfurt and Düsseldorf locations."
+    },
+    "news": {
+      "title": "News",
+      "description": "News about Double J Sports Academy players, including transfers and national team call-ups."
+    },
+    "notices": {
+      "title": "Notices",
+      "description": "Announcements from Double J Sports Academy."
+    },
+    "gallery": {
+      "title": "Gallery",
+      "description": "Photos and videos from Kids, Elite, Women's and Men's classes and events."
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page may have moved or may not exist. Please choose where to go below.",
+    "home": "Home",
+    "programs": "Programs",
+    "coaches": "Coaches",
+    "locations": "Locations"
   }
 }
