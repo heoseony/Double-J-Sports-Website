@@ -181,7 +181,9 @@
     "successTitle": "Your application has been received",
     "successBody": "We will get back to you shortly.",
     "close": "Close",
-    "error": "Submission failed. Please try again in a moment."
+    "error": "Submission failed. Please try again in a moment.",
+    "hoursNote": "Open Monday to Saturday, 08:30–19:00 (German time). Inquiries are answered in order during these hours; inquiries sent on Sunday are reviewed from the next business day.",
+    "successHours": "Hours: Monday to Saturday, 08:30–19:00 (German time). Inquiries are answered in order during these hours."
   },
   "GreetingPage": {
     "eyebrow": "ABOUT DOUBLE J SPORTS",
