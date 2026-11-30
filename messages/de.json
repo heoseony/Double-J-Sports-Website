@@ -412,11 +412,6 @@
     }
   },
   "NotFound": {
-    "title": "Seite nicht gefunden",
-    "body": "Die Seite wurde verschoben oder existiert nicht. Bitte wählen Sie unten, wohin es gehen soll.",
-    "home": "Startseite",
-    "programs": "Programme",
-    "coaches": "Trainer",
-    "locations": "Standorte"
+    "title": "404 Seite nicht gefunden."
   }
 }

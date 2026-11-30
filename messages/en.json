@@ -412,11 +412,6 @@
     }
   },
   "NotFound": {
-    "title": "Page not found",
-    "body": "The page may have moved or may not exist. Please choose where to go below.",
-    "home": "Home",
-    "programs": "Programs",
-    "coaches": "Coaches",
-    "locations": "Locations"
+    "title": "404 Page not found."
   }
 }
