@@ -15,6 +15,7 @@ type Item = {
   to_team: string | null;
   photos: string[];
   published: boolean;
+  featured?: boolean;
   created_at: string;
 };
 
@@ -30,8 +31,9 @@ type Form = {
   to_team: string;
   photos: string[];
   published: boolean;
+  featured: boolean;
 };
-const EMPTY: Form = { id: null, category: "transfer", title: "", body: "", player_name: "", from_team: "", to_team: "", photos: [], published: true };
+const EMPTY: Form = { id: null, category: "transfer", title: "", body: "", player_name: "", from_team: "", to_team: "", photos: [], published: true, featured: false };
 
 // 사진을 가로 1600px 이하 JPEG로 줄여서 올립니다 (용량 제한·속도)
 async function shrink(file: File): Promise<Blob> {
@@ -205,6 +207,10 @@ export default function NewsAdmin() {
             <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} />
             홈페이지에 공개 (끄면 임시저장)
           </label>
+          <label className="flex items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />
+            대표 뉴스로 맨 위에 크게 보이기 (한 번에 하나만 선택돼요)
+          </label>
           {msg && <p className="text-sm text-gray-600">{msg}</p>}
           <div className="flex gap-3">
             <button disabled={busy} className="rounded-md bg-brand-blue px-6 py-2.5 text-sm font-bold text-white disabled:opacity-50">{busy ? "처리 중..." : "저장"}</button>
@@ -229,9 +235,9 @@ export default function NewsAdmin() {
             {it.photos[0] ? <img src={it.photos[0]} alt="" className="h-12 w-12 rounded object-cover" /> : <div className="h-12 w-12 rounded bg-gray-100" />}
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold text-gray-900">{it.title}</p>
-              <p className="text-xs text-gray-400">{CAT_LABEL[it.category]} · {new Date(it.created_at).toLocaleDateString("ko-KR")}{!it.published && " · 비공개"}</p>
+              <p className="text-xs text-gray-400">{CAT_LABEL[it.category]} · {new Date(it.created_at).toLocaleDateString("ko-KR")}{!it.published && " · 비공개"}{it.featured && " · 대표"}</p>
             </div>
-            <button onClick={() => { setForm({ id: it.id, category: it.category, title: it.title, body: it.body || "", player_name: it.player_name || "", from_team: it.from_team || "", to_team: it.to_team || "", photos: it.photos, published: it.published }); setMsg(""); }} className="text-sm font-semibold text-brand-blue">수정</button>
+            <button onClick={() => { setForm({ id: it.id, category: it.category, title: it.title, body: it.body || "", player_name: it.player_name || "", from_team: it.from_team || "", to_team: it.to_team || "", photos: it.photos, published: it.published, featured: !!it.featured }); setMsg(""); }} className="text-sm font-semibold text-brand-blue">수정</button>
             <button onClick={() => remove(it)} className="text-sm text-red-500">삭제</button>
           </li>
         ))}

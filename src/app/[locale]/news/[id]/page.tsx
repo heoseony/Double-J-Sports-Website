@@ -50,7 +50,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
         )}
 
         {n.body && (
-          <div className="mt-10 whitespace-pre-line border-t border-gray-100 pt-10 text-base leading-relaxed text-gray-700">{n.body}</div>
+          <div className="mt-10 whitespace-pre-line break-keep border-t border-gray-100 pt-10 text-[15px] leading-[1.9] text-gray-700 md:text-base md:leading-[1.9]">{n.body}</div>
         )}
 
         <Link href="/news" className="mt-14 inline-block text-sm font-semibold text-brand-blue hover:underline">← {t("back")}</Link>
