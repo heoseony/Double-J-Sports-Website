@@ -39,7 +39,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const items = featured ? all.filter((n) => n !== featured) : all;
 
   const tab = (on: boolean) =>
-    `rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? "border-brand-blue bg-brand-blue text-white" : "border-gray-200 text-gray-600 hover:border-brand-blue hover:text-brand-blue"}`;
+    `rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? "border-white bg-[#ffffff] text-[#06101f]" : "border-gray-200 text-gray-600 hover:border-brand-blue hover:text-brand-blue"}`;
 
   return (
     <div>
@@ -80,6 +80,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
             </div>
           </Link>
         )}
+        {featured && items.length > 0 && <h2 className="mb-5 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{t("latest")}</h2>}
         {items.length === 0 && !featured ? (
           <p className="py-16 text-center text-gray-400">{t("empty")}</p>
         ) : (
