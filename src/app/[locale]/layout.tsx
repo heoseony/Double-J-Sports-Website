@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(SITE_URL),
     title: { default: t("siteName"), template: `%s | ${t("siteName")}` },
     description: t("home.description"),
-    verification: { google: "x1B-wvsUaI-IY5GFg1oj0XscLjFMtKNunwrrorXR03U" },
+    verification: { google: "x1B-wvsUaI-IY5GFg1oj0XscLjFMtKNunwrrorXR03U", other: { "naver-site-verification": "c0a57c69876dfb9ef34ecbb9ffac74c391b81981" } },
     openGraph: { siteName: t("siteName"), type: "website", images: [{ ...OG_IMAGE, alt: t("siteName") }] },
     twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   };
