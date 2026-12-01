@@ -80,6 +80,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
             </div>
           </Link>
         )}
+        {featured && items.length > 0 && <h2 className="mb-5 text-2xl font-extrabold tracking-tight text-gray-900 md:text-3xl">{t("latest")}</h2>}
         {items.length === 0 && !featured ? (
           <p className="py-16 text-center text-gray-400">{t("empty")}</p>
         ) : (
