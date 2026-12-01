@@ -17,6 +17,7 @@ type News = {
   to_team: string | null;
   photos: string[];
   created_at: string;
+  featured?: boolean;
 };
 
 const CATS = ["transfer", "national", "etc"] as const;
@@ -28,12 +29,14 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
   let q = supabase
     .from("news")
-    .select("id, category, title, player_name, from_team, to_team, photos, created_at")
+    .select("id, category, title, player_name, from_team, to_team, photos, created_at, featured")
     .order("created_at", { ascending: false });
   if (active) q = q.eq("category", active);
   const { data, error } = await q;
   if (error) console.error(error);
-  const items = (data || []) as News[];
+  const all = (data || []) as News[];
+  const featured = active ? undefined : all.find((n) => n.featured);
+  const items = featured ? all.filter((n) => n !== featured) : all;
 
   const tab = (on: boolean) =>
     `rounded-full border px-4 py-2 text-sm font-semibold transition ${on ? "border-brand-blue bg-brand-blue text-white" : "border-gray-200 text-gray-600 hover:border-brand-blue hover:text-brand-blue"}`;
@@ -53,7 +56,31 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       </section>
 
       <section className="px-6 pb-24 md:px-16">
-        {items.length === 0 ? (
+        {featured && (
+          <Link
+            href={`/news/${featured.id}`}
+            className="group relative mb-8 flex min-h-[200px] flex-col justify-center overflow-hidden rounded-xl border border-white/15 bg-[radial-gradient(circle_at_85%_40%,#14336b_0,#0b1a33_55%,#08142a)] p-6 text-white md:min-h-[260px] md:p-10"
+          >
+            {featured.photos[0] ? (
+              <img src={featured.photos[0]} alt="" className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-35 transition duration-500 group-hover:scale-105 md:w-3/5 md:opacity-60 [mask-image:linear-gradient(to_left,#000_45%,transparent)]" />
+            ) : (
+              <img src="/images/intro/logo.webp" alt="" className="absolute right-8 top-1/2 hidden w-28 -translate-y-1/2 opacity-25 md:block" />
+            )}
+            <div className="relative md:max-w-[58%]">
+              <p className="text-[11px] font-bold tracking-widest text-[#e5484d]">{t(`categories.${featured.category}`)}</p>
+              <h2 className="mt-3 text-2xl font-extrabold leading-tight md:text-4xl">{featured.title}</h2>
+              {featured.player_name && (
+                <p className="mt-3 text-sm text-white/65">
+                  {featured.player_name}
+                  {featured.category === "transfer" && (featured.from_team || featured.to_team) && <> · {featured.from_team && featured.to_team ? `${featured.from_team} → ${featured.to_team}` : featured.to_team || featured.from_team}</>}
+                  {featured.category === "national" && featured.to_team && <> · {featured.to_team}</>}
+                </p>
+              )}
+              <p className="mt-5 text-[11px] font-bold tracking-widest">{t("more")} →</p>
+            </div>
+          </Link>
+        )}
+        {items.length === 0 && !featured ? (
           <p className="py-16 text-center text-gray-400">{t("empty")}</p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -70,7 +97,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
                   {n.category === "transfer" && n.player_name && (
                     <p className="mt-2 text-sm text-gray-600">
                       {n.player_name}
-                      {(n.from_team || n.to_team) && <> · {n.from_team || "?"} → {n.to_team || "?"}</>}
+                      {(n.from_team || n.to_team) && <> · {n.from_team && n.to_team ? `${n.from_team} → ${n.to_team}` : n.to_team || n.from_team}</>}
                     </p>
                   )}
                   <p className="mt-3 text-xs text-gray-400">{new Date(n.created_at).toLocaleDateString("ko-KR")}</p>

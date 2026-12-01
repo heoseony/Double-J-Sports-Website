@@ -66,15 +66,18 @@ export async function POST(req: Request) {
       to_team: clean(body.to_team, 100) || null,
       photos,
       published: body.published !== false,
+      featured: body.featured === true,
     };
     if (action === "create") {
-      const { error } = await db.from("news").insert(row);
+      const { data: created, error } = await db.from("news").insert(row).select("id").single();
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+      if (row.featured && created) await db.from("news").update({ featured: false }).neq("id", created.id);
     } else {
       const id = clean(body.id, 60);
       if (!id) return NextResponse.json({ ok: false, error: "bad_request" }, { status: 400 });
       const { error } = await db.from("news").update(row).eq("id", id);
       if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+      if (row.featured) await db.from("news").update({ featured: false }).neq("id", id);
     }
     return NextResponse.json({ ok: true });
   }
