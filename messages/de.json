@@ -182,8 +182,8 @@
     "successBody": "Wir melden uns in Kürze bei Ihnen.",
     "close": "Schließen",
     "error": "Senden fehlgeschlagen. Bitte versuchen Sie es später erneut.",
-    "hoursNote": "Erreichbar Montag bis Samstag, 08:30–19:00 Uhr (deutsche Zeit). Anfragen werden in dieser Zeit der Reihe nach beantwortet; sonntags eingegangene Anfragen werden ab dem nächsten Werktag bearbeitet.",
-    "successHours": "Zeiten: Montag bis Samstag, 08:30–19:00 Uhr (deutsche Zeit). Anfragen werden in dieser Zeit der Reihe nach beantwortet."
+    "hoursNote": "Erreichbar täglich (Montag bis Sonntag), 08:00–20:30 Uhr (deutsche Zeit). Anfragen werden in dieser Zeit der Reihe nach beantwortet.",
+    "successHours": "Zeiten: täglich (Montag bis Sonntag), 08:00–20:30 Uhr (deutsche Zeit). Anfragen werden in dieser Zeit der Reihe nach beantwortet."
   },
   "GreetingPage": {
     "eyebrow": "ABOUT DOUBLE J SPORTS",
