@@ -6,14 +6,16 @@ import { supabase } from "@/lib/supabase";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
+import { localizeNews } from "@/lib/newsI18n";
 
 export const revalidate = 60;
 
-export default async function NewsDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function NewsDetailPage({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  const { locale, id } = await params;
   const t = await getTranslations("News");
-  const { data: n } = await supabase.from("news").select("*").eq("id", id).maybeSingle();
-  if (!n) notFound();
+  const { data: raw } = await supabase.from("news").select("*").eq("id", id).maybeSingle();
+  if (!raw) notFound();
+  const n = localizeNews(raw, locale);
   const photos = (n.photos || []) as string[];
 
   return (
@@ -22,7 +24,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
       <article className="mx-auto max-w-3xl px-6 py-16 md:py-24">
         <p className="text-sm font-bold tracking-widest text-brand-blue">{t(`categories.${n.category}`)}</p>
         <h1 className="mt-3 text-3xl font-black leading-tight text-gray-900 md:text-4xl">{n.title}</h1>
-        <p className="mt-3 text-xs text-gray-400">{new Date(n.created_at).toLocaleDateString("ko-KR")}</p>
+        <p className="mt-3 text-xs text-gray-400">{new Date(n.created_at).toLocaleDateString({ ko: "ko-KR", en: "en-US", de: "de-DE", ja: "ja-JP" }[locale] || "ko-KR")}</p>
 
         {n.category === "transfer" && n.player_name && (
           <div className="mt-8 rounded-lg border border-gray-200 bg-gray-50 p-5">
@@ -62,7 +64,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
-  const { data: n } = await supabase.from("news").select("title, body").eq("id", id).maybeSingle();
-  if (!n) return {};
+  const { data: raw } = await supabase.from("news").select("title, body, player_name, to_team, i18n").eq("id", id).maybeSingle();
+  if (!raw) return {};
+  const n = localizeNews(raw, locale);
   return pageMetadata(locale, "news", `/news/${id}`, { title: n.title, description: snippet(n.body) });
 }

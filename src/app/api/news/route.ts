@@ -5,6 +5,22 @@ export const runtime = "nodejs";
 
 const CATS = ["transfer", "national", "etc"];
 
+const LIMITS: Record<string, number> = { title: 200, body: 10000, player_name: 100, to_team: 100 };
+function cleanI18n(v: unknown) {
+  if (!v || typeof v !== "object") return null;
+  const out: Record<string, Record<string, string>> = {};
+  for (const lang of ["en", "de", "ja"]) {
+    const src = (v as Record<string, unknown>)[lang];
+    if (!src || typeof src !== "object") continue;
+    const o: Record<string, string> = {};
+    for (const k of Object.keys(LIMITS)) {
+      const s = clean((src as Record<string, unknown>)[k], LIMITS[k]);
+      if (s) o[k] = s;
+    }
+    if (Object.keys(o).length) out[lang] = o;
+  }
+  return Object.keys(out).length ? out : null;
+}
 function clean(v: unknown, max: number): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
 }
@@ -67,6 +83,7 @@ export async function POST(req: Request) {
       photos,
       published: body.published !== false,
       featured: body.featured === true,
+      i18n: cleanI18n(body.i18n),
     };
     if (action === "create") {
       const { data: created, error } = await db.from("news").insert(row).select("id").single();

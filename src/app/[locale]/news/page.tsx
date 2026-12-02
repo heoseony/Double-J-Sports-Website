@@ -3,7 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/lib/supabase";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, getLocale } from "next-intl/server";
+import { localizeNews, type NewsI18n } from "@/lib/newsI18n";
 import { Link } from "@/i18n/navigation";
 
 export const revalidate = 60;
@@ -18,6 +19,7 @@ type News = {
   photos: string[];
   created_at: string;
   featured?: boolean;
+  i18n?: NewsI18n;
 };
 
 const CATS = ["transfer", "national", "etc"] as const;
@@ -25,16 +27,17 @@ const CATS = ["transfer", "national", "etc"] as const;
 export default async function NewsPage({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
   const { c } = await searchParams;
   const t = await getTranslations("News");
+  const locale = await getLocale();
   const active = CATS.find((x) => x === c);
 
   let q = supabase
     .from("news")
-    .select("id, category, title, player_name, from_team, to_team, photos, created_at, featured")
+    .select("id, category, title, player_name, from_team, to_team, photos, created_at, featured, i18n")
     .order("created_at", { ascending: false });
   if (active) q = q.eq("category", active);
   const { data, error } = await q;
   if (error) console.error(error);
-  const all = (data || []) as News[];
+  const all = ((data || []) as News[]).map((n) => localizeNews(n, locale));
   const featured = active ? undefined : all.find((n) => n.featured);
   const items = featured ? all.filter((n) => n !== featured) : all;
 
