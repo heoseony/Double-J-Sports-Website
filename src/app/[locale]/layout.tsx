@@ -51,6 +51,8 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const siteName = (await getTranslations({ locale, namespace: "Seo" }))("siteName");
+  const siteLd = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: siteName, alternateName: ["Double J Sports", "더블제이 스포츠"], url: SITE_URL }).replace(/</g, "\\u003c");
 
   return (
     <html
@@ -60,6 +62,7 @@ export default async function LocaleLayout({
     >
       <body className="min-h-full flex flex-col">
         <script id="dj-embed" dangerouslySetInnerHTML={{ __html: "try{var d=document.documentElement,p=location.pathname,m=p.match(/^\\/(en|de|ja)(\\/.*)?$/),l=m?'/'+m[1]:'',r=m?(m[2]||'/'):p;if(self!==top){d.classList.add('dj-embed');if(r==='/'||r==='')top.location.replace(l+'/')}else if(r!=='/'&&r!==''&&r.indexOf('admin')<0){location.replace(l+'/?panel='+encodeURIComponent(r+location.hash))}}catch(e){}" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: siteLd }} />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
