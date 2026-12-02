@@ -17,7 +17,12 @@ type Item = {
   published: boolean;
   featured?: boolean;
   created_at: string;
+  i18n?: Tr | null;
 };
+
+type Lang = "en" | "de" | "ja";
+type Tr = Partial<Record<Lang, { title?: string; body?: string; player_name?: string; to_team?: string }>>;
+const LANGS: { k: Lang; label: string }[] = [{ k: "en", label: "English" }, { k: "de", label: "Deutsch" }, { k: "ja", label: "日本語" }];
 
 const CAT_LABEL = { transfer: "이적", national: "국가대표 발탁", etc: "기타" } as const;
 
@@ -32,8 +37,9 @@ type Form = {
   photos: string[];
   published: boolean;
   featured: boolean;
+  i18n: Tr;
 };
-const EMPTY: Form = { id: null, category: "transfer", title: "", body: "", player_name: "", from_team: "", to_team: "", photos: [], published: true, featured: false };
+const EMPTY: Form = { id: null, category: "transfer", title: "", body: "", player_name: "", from_team: "", to_team: "", photos: [], published: true, featured: false, i18n: {} };
 
 // 사진을 가로 1600px 이하 JPEG로 줄여서 올립니다 (용량 제한·속도)
 async function shrink(file: File): Promise<Blob> {
@@ -53,6 +59,7 @@ export default function NewsAdmin() {
   const [form, setForm] = useState<Form | null>(null);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [lang, setLang] = useState<Lang>("en");
 
   const call = useCallback(async (password: string, payload: Record<string, unknown>) => {
     const r = await fetch("/api/news", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password, ...payload }) });
@@ -185,6 +192,25 @@ export default function NewsAdmin() {
             <label className={lab}>본문</label>
             <textarea className={inp + " min-h-[160px]"} value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} />
           </div>
+          <div className="rounded-lg border border-gray-200 p-4">
+            <label className={lab}>다른 언어 번역 (비워두면 한국어가 그대로 보여요)</label>
+            <div className="mt-2 flex gap-2">
+              {LANGS.map((l) => (
+                <button type="button" key={l.k} onClick={() => setLang(l.k)} className={"rounded-full border px-3 py-1 text-sm font-semibold " + (lang === l.k ? "border-brand-blue bg-brand-blue text-white" : "border-gray-300 text-gray-600")}>{l.label}</button>
+              ))}
+            </div>
+            {(["title", "player_name", "to_team", "body"] as const).map((k) => {
+              const val = form.i18n[lang]?.[k] || "";
+              const set = (v: string) => setForm({ ...form, i18n: { ...form.i18n, [lang]: { ...form.i18n[lang], [k]: v } } });
+              const name = { title: "제목", player_name: "선수 이름", to_team: "새 소속팀 / 대표팀", body: "본문" }[k];
+              return (
+                <div key={k} className="mt-3">
+                  <label className={lab}>{name}</label>
+                  {k === "body" ? <textarea className={inp + " min-h-[140px]"} value={val} onChange={(e) => set(e.target.value)} /> : <input className={inp} value={val} onChange={(e) => set(e.target.value)} />}
+                </div>
+              );
+            })}
+          </div>
           <div>
             <label className={lab}>사진 (첫 번째 사진이 목록 대표 사진, 최대 12장)</label>
             <input type="file" accept="image/*" multiple onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} className="text-sm" />
@@ -237,7 +263,7 @@ export default function NewsAdmin() {
               <p className="truncate text-sm font-bold text-gray-900">{it.title}</p>
               <p className="text-xs text-gray-400">{CAT_LABEL[it.category]} · {new Date(it.created_at).toLocaleDateString("ko-KR")}{!it.published && " · 비공개"}{it.featured && " · 대표"}</p>
             </div>
-            <button onClick={() => { setForm({ id: it.id, category: it.category, title: it.title, body: it.body || "", player_name: it.player_name || "", from_team: it.from_team || "", to_team: it.to_team || "", photos: it.photos, published: it.published, featured: !!it.featured }); setMsg(""); }} className="text-sm font-semibold text-brand-blue">수정</button>
+            <button onClick={() => { setForm({ id: it.id, category: it.category, title: it.title, body: it.body || "", player_name: it.player_name || "", from_team: it.from_team || "", to_team: it.to_team || "", photos: it.photos, published: it.published, featured: !!it.featured, i18n: it.i18n || {} }); setLang("en"); setMsg(""); }} className="text-sm font-semibold text-brand-blue">수정</button>
             <button onClick={() => remove(it)} className="text-sm text-red-500">삭제</button>
           </li>
         ))}
