@@ -64,8 +64,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
-  const { data: raw } = await supabase.from("news").select("title, body, player_name, to_team, i18n").eq("id", id).maybeSingle();
+  const { data: raw } = await supabase.from("news").select("title, body, player_name, to_team, i18n, photos").eq("id", id).maybeSingle();
   if (!raw) return {};
   const n = localizeNews(raw, locale);
-  return pageMetadata(locale, "news", `/news/${id}`, { title: n.title, description: snippet(n.body) });
+  return pageMetadata(locale, "news", `/news/${id}`, { title: n.title, description: snippet(n.body), ogType: "article", image: ((p) => (typeof p === "string" && p.startsWith("http") ? p : undefined))((raw as unknown as { photos?: string[] | null }).photos?.[0]) });
 }
