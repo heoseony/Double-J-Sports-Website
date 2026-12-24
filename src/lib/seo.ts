@@ -22,7 +22,7 @@ export function alternatesFor(locale: string, path: string) {
   return { canonical: localePath(locale, path), languages };
 }
 
-type Opts = { title?: string; description?: string; noindex?: boolean; noAlternates?: boolean };
+type Opts = { image?: string; ogType?: "website" | "article"; title?: string; description?: string; noindex?: boolean; noAlternates?: boolean };
 
 // key: messages 의 Seo.<key>.title / description. key 가 null 이면 제목·설명은 opts 로 직접 지정.
 export async function pageMetadata(locale: string, key: string | null, path: string, opts: Opts = {}): Promise<Metadata> {
@@ -43,14 +43,14 @@ export async function pageMetadata(locale: string, key: string | null, path: str
       url,
       siteName,
       locale: OG_LOCALE[locale] || "ko_KR",
-      type: "website",
-      images: [{ ...OG_IMAGE, alt: siteName }],
+      type: opts.ogType ?? "website",
+      images: opts.image ? [{ url: opts.image, alt: title }] : [{ ...OG_IMAGE, alt: siteName }],
     },
     twitter: {
       card: "summary_large_image",
       title: isHome ? title : `${title} | ${siteName}`,
       description,
-      images: [OG_IMAGE.url],
+      images: [opts.image ?? OG_IMAGE.url],
     },
   };
 }
